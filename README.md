@@ -87,7 +87,7 @@ Never commit `.env.local`. It is ignored by `.gitignore`.
 4. In Project Settings > Environment Variables, add `MONGODB_URI` with your Atlas connection string and `NEXT_PUBLIC_STORE_NAME` as `ShopSphere`.
 5. Deploy. After deployment, test `/`, `/api/products`, cart and checkout.
 6. If you change environment variables, redeploy.
-7. https://shopsphere-ecommerce-chi-teal.vercel.app/
+7. vercel live (https://shopsphere-ecommerce-chi-teal.vercel.app/)
 
 ## 8. Deploy to Render (optional)
 1. Create a new Render Web Service and connect the GitHub repository.
