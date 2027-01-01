@@ -76,6 +76,8 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Register error:", error);
     const errMsg = error instanceof Error ? error.message : "";
+    const isMissingAuthSecret = /AUTH_SECRET/i.test(errMsg);
+    const isMissingMongoUri = /Please add MONGODB_URI/i.test(errMsg);
     const isAuthError = /bad auth|authentication failed/i.test(errMsg);
     const isDbUnreachable =
       error instanceof Error &&
@@ -83,11 +85,15 @@ export async function POST(request: Request) {
         /server selection|whitelist|ECONNREFUSED|ENOTFOUND/i.test(errMsg));
     return NextResponse.json(
       {
-        error: isAuthError
+        error: isMissingAuthSecret
+          ? "Server configuration error: AUTH_SECRET (16+ chars) is missing in your deployment environment variables."
+          : isMissingMongoUri
+          ? "Server configuration error: MONGODB_URI is missing in your deployment environment variables."
+          : isAuthError
           ? "MongoDB authentication failed. Check your username/password in MONGODB_URI (remove any < > angle brackets) and URL-encode special characters."
           : isDbUnreachable
-          ? "Cannot reach MongoDB Atlas. Whitelist your current IP under Network Access in Atlas and confirm the cluster is active."
-          : "Unable to create account right now. Check database connection.",
+          ? "Cannot reach MongoDB Atlas. Allow Vercel access (0.0.0.0/0 for dynamic serverless IPs) under Network Access in Atlas and confirm the cluster is active."
+          : "Unable to create account right now. Check server logs and environment variables.",
       },
       { status: 503 }
     );
