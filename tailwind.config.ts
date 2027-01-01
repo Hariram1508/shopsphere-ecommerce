@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        sans: ["Outfit", "Inter", "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         ink: "#1E293B",
