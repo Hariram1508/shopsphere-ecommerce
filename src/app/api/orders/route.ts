@@ -195,7 +195,7 @@ export async function POST(request: Request) {
           { status: 404 }
         );
       }
-      const typed = prod as {
+      const typed = prod as unknown as {
         _id: unknown;
         name: string;
         category: string;

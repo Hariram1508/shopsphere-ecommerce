@@ -34,6 +34,14 @@ export async function POST(request: Request) {
     const store = await Store.findOne({ userId: user._id })
       .select("name username status isActive logo")
       .lean();
+    const typedStore = store as unknown as {
+      _id: unknown;
+      name: string;
+      username: string;
+      status: string;
+      isActive: boolean;
+      logo: string;
+    } | null;
 
     const token = createSessionToken({
       userId: String(user._id),
@@ -49,14 +57,14 @@ export async function POST(request: Request) {
         email: user.email,
         role: user.role,
         isPlusMember: Boolean(user.isPlusMember),
-        store: store
+        store: typedStore
           ? {
-              _id: String((store as { _id: unknown })._id),
-              name: (store as { name: string }).name,
-              username: (store as { username: string }).username,
-              status: (store as { status: string }).status,
-              isActive: Boolean((store as { isActive: boolean }).isActive),
-              logo: (store as { logo: string }).logo,
+              _id: String(typedStore._id),
+              name: typedStore.name,
+              username: typedStore.username,
+              status: typedStore.status,
+              isActive: Boolean(typedStore.isActive),
+              logo: typedStore.logo,
             }
           : null,
       },

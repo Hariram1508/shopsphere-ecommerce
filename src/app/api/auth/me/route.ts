@@ -20,7 +20,7 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ user: null, addresses: [] });
     }
-    const typedUser = user as {
+    const typedUser = user as unknown as {
       _id: unknown;
       name: string;
       email: string;
@@ -31,7 +31,7 @@ export async function GET() {
     const store = await Store.findOne({ userId: typedUser._id })
       .select("name username status isActive logo")
       .lean();
-    const typedStore = store as {
+    const typedStore = store as unknown as {
       _id: unknown;
       name: string;
       username: string;

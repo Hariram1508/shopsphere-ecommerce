@@ -45,7 +45,7 @@ export async function GET() {
       Order.find(matchFilter).sort({ createdAt: -1 }).lean(),
     ]);
 
-    const typedOrders = orders as Array<{
+    const typedOrders = orders as unknown as Array<{
       _id: unknown;
       orderNumber: string;
       total: number;
@@ -54,7 +54,7 @@ export async function GET() {
       customer: { name: string; email: string };
       items: unknown[];
     }>;
-    const typedProducts = products as Array<{ ratingAvg?: number }>;
+    const typedProducts = products as unknown as Array<{ ratingAvg?: number }>;
 
     const totalEarnings = typedOrders
       .filter((o) => o.status !== "CANCELLED")

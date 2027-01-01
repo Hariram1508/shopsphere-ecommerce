@@ -29,8 +29,8 @@ export async function GET() {
       User.countDocuments(),
     ]);
 
-    const typedOrders = orders as Array<{ total: number; status: string; createdAt: Date }>;
-    const typedStores = stores as Array<{ status: string; isActive: boolean }>;
+    const typedOrders = orders as unknown as Array<{ total: number; status: string; createdAt: Date }>;
+    const typedStores = stores as unknown as Array<{ status: string; isActive: boolean }>;
 
     const totalRevenue = typedOrders
       .filter((o) => o.status !== "CANCELLED")

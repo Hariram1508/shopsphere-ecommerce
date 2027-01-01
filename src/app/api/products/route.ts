@@ -35,9 +35,9 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json({ error: "Account not found." }, { status: 401 });
     }
-    const role = (user as { role: string }).role;
+    const role = (user as unknown as { role: string }).role;
     const store = await Store.findOne({ userId: session.userId }).lean();
-    const typedStore = store as {
+    const typedStore = store as unknown as {
       _id: unknown;
       name: string;
       username: string;
