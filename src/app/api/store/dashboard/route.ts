@@ -41,7 +41,7 @@ export async function GET() {
       : {};
 
     const [products, orders] = await Promise.all([
-      Product.find(matchFilter).select("ratingAvg ratingCount stock").lean(),
+      Product.find(matchFilter).select("name category stock inStock image price ratingAvg ratingCount").lean(),
       Order.find(matchFilter).sort({ createdAt: -1 }).lean(),
     ]);
 
@@ -54,7 +54,21 @@ export async function GET() {
       customer: { name: string; email: string };
       items: unknown[];
     }>;
-    const typedProducts = products as unknown as Array<{ ratingAvg?: number }>;
+    const typedProducts = products as unknown as Array<{
+      _id: unknown;
+      name: string;
+      category: string;
+      stock: number;
+      inStock?: boolean;
+      image: string;
+      price: number;
+      ratingAvg?: number;
+    }>;
+
+    const lowStockProducts = typedProducts
+      .filter((p) => Number(p.stock ?? 0) <= 5 || p.inStock === false)
+      .sort((a, b) => Number(a.stock ?? 0) - Number(b.stock ?? 0))
+      .slice(0, 6);
 
     const totalEarnings = typedOrders
       .filter((o) => o.status !== "CANCELLED")
@@ -78,6 +92,7 @@ export async function GET() {
       },
       analytics: buildLast7DaysAnalytics(typedOrders),
       recentOrders: typedOrders.slice(0, 6),
+      lowStockProducts,
     });
   } catch (error) {
     console.error("Store dashboard error:", error);

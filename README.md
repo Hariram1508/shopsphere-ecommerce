@@ -7,20 +7,21 @@ A full-stack, GoCart-inspired **multi-vendor e-commerce marketplace** built with
 ## Features
 
 ### Customer Storefront
-- **Home (`/`)**: Promo announcement bar (`NEW20`), Hero banner with side promo cards, infinite category marquee, **Latest Products**, **Best Selling**, **Verified Sellers**, **Our Specifications**, and **Newsletter** signup.
+- **Home (`/`)**: Promo announcement bar (`NEW20`), Hero banner with side promo cards, infinite category marquee, live **Search Autocomplete** dropdown, **Latest Products**, **Best Selling**, **Verified Sellers**, **Our Specifications**, and **Newsletter** signup.
 - **Shop (`/shop`)**: Live search, category filter chips, sorting (Newest, Best Selling, Price Low→High / High→Low, Top Rated), and in-stock filter.
-- **Product Details (`/product/[id]`)**: Multi-image thumbnail gallery, MRP discount badge, stock availability, quantity stepper, Add to Cart, Buy Now, seller storefront card, and **Reviews** (submit & view ratings).
+- **Wishlist (`/wishlist`)**: Save favorite products from cards or product pages, persisted in `localStorage`, with one-click **Move to Cart**.
+- **Product Details (`/product/[id]`)**: Multi-image thumbnail gallery, MRP discount badge, stock availability, quantity stepper, Add to Cart, Buy Now, Wishlist heart toggle, seller storefront card, and **Reviews** (submit & view ratings).
 - **Seller Storefronts (`/seller/[username]`)**: Individual vendor pages showing store details, verified badge, and products (`technest`, `soundcraft`, `deskline`).
 - **Cart & Checkout (`/cart`)**: Persistent localStorage cart, saved delivery addresses, coupon validation, shipping calculation (free above ₹499 or for Plus members), and Payment Method selection (`Cash on Delivery` / `Card / UPI (Demo)`). `/checkout` redirects cleanly to `/cart`.
-- **Order Tracking (`/orders`)**: Customer order history with 4-step tracking progress (`Order Placed → Processing → Shipped → Delivered`).
+- **Order Tracking (`/orders`)**: Customer order history with 4-step tracking progress (`Order Placed → Processing → Shipped → Delivered`) and a printable **Invoice / PDF** receipt modal.
 - **ShopSphere Plus (`/pricing`)**: Monthly/yearly membership plan comparison and demo activation (unlocks free shipping on all orders + `PLUS15` coupon + `plus` badge).
 - **Auth (`/login`)**: Sign In / Register with `scrypt` password hashing and HMAC-SHA256 signed HTTP-only session cookies.
 - **Become a Seller (`/create-store`)**: Submit a multi-vendor store application and track approval status (`pending`, `approved`, `rejected`).
 
 ### Seller Dashboard (`/store`)
-- **Dashboard (`/store`)**: KPI cards (Total Products, Total Earnings, Total Orders, Average Rating), interactive 7-day revenue chart, and recent orders.
+- **Dashboard (`/store`)**: KPI cards (Total Products, Total Earnings, Total Orders, Average Rating), interactive 7-day revenue chart, **Low-Stock Alerts** (`stock <= 5`), and recent orders.
 - **Add Product (`/store/add-product`)**: Studio image preset picker or custom image URL, MRP/offer pricing, category, stock, and featured/best-seller toggles.
-- **Manage Products (`/store/manage-products`)**: Inventory table with inline stock toggle switch and delete action.
+- **Manage Products (`/store/manage-products`)**: Inventory table with inline **Edit Product Modal**, stock toggle switch, low-stock badges, and delete action.
 - **Orders (`/store/orders`)**: Update order fulfillment status (`ORDER_PLACED`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`).
 
 ### Admin Panel (`/admin`)
@@ -28,7 +29,7 @@ A full-stack, GoCart-inspired **multi-vendor e-commerce marketplace** built with
 - **Stores (`/admin/stores`)**: View approved stores and toggle active/paused status.
 - **Approve Stores (`/admin/approve`)**: Approve or reject pending seller applications (automatically promotes approved owners to `seller`).
 - **Coupons (`/admin/coupons`)**: Create and delete discount coupons with expiry date, new-user-only, and Plus-member-only rules.
-- **Orders (`/admin/orders`)**: Platform-wide order oversight and status updates.
+- **Orders (`/admin/orders`)**: Platform-wide order oversight with search, status filter, status updates, and **CSV Export**.
 
 ### Branding & Assets
 - Custom **ShopSphere** geometric SVG emblem (shopping bag + globe sphere) in [icon.svg](src/app/icon.svg) (browser tab favicon) and reusable [BrandLogo.tsx](src/components/BrandLogo.tsx).
@@ -65,7 +66,8 @@ shopsphere-ecommerce/
     │   ├── product/[id]/          # Product detail + reviews
     │   ├── seller/[username]/     # Public vendor storefront
     │   ├── cart/                  # Cart + checkout summary
-    │   ├── orders/                # Customer order tracking
+    │   ├── wishlist/              # Saved favorite products
+    │   ├── orders/                # Customer order tracking + printable invoices
     │   ├── login/                 # Sign in / Register
     │   ├── create-store/          # Seller application portal
     │   ├── pricing/               # ShopSphere Plus membership

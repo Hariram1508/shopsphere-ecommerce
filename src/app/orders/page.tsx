@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Package } from "lucide-react";
+import { FileText, Package } from "lucide-react";
+import InvoiceModal from "@/components/InvoiceModal";
 import { useAuth } from "@/context/AuthContext";
 import { ORDER_STATUS_META, formatDate, formatPrice } from "@/lib/format";
 import type { Order } from "@/types";
@@ -12,6 +13,7 @@ const STEPS = ["Order Placed", "Processing", "Shipped", "Delivered"];
 export default function OrdersPage() {
   const { user, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
+  const [invoiceOrder, setInvoiceOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -103,7 +105,7 @@ export default function OrdersPage() {
                     <span>{formatDate(order.createdAt)}</span>
                     <span>Store: {order.storeName || "ShopSphere Official"}</span>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="font-semibold text-slate-800">
                       {formatPrice(order.total)}
                     </span>
@@ -112,6 +114,13 @@ export default function OrdersPage() {
                     >
                       {meta.label}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setInvoiceOrder(order)}
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-700 transition hover:border-green-300 hover:text-green-700"
+                    >
+                      <FileText size={12} /> Invoice
+                    </button>
                   </div>
                 </div>
 
@@ -172,6 +181,10 @@ export default function OrdersPage() {
             );
           })}
         </div>
+      )}
+
+      {invoiceOrder && (
+        <InvoiceModal order={invoiceOrder} onClose={() => setInvoiceOrder(null)} />
       )}
     </main>
   );

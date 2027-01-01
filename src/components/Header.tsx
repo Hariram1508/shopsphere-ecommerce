@@ -2,33 +2,35 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Crown,
+  Heart,
   LayoutDashboard,
   LogOut,
   Menu,
   Package,
-  Search,
   ShoppingCart,
   Store,
   User,
   X,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import SearchAutocomplete from "@/components/SearchAutocomplete";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { count } = useCart();
+  const { count: wishlistCount } = useWishlist();
   const { user, logout } = useAuth();
   const { showToast } = useToast();
 
-  const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -51,12 +53,6 @@ export default function Header() {
   if (pathname?.startsWith("/store") || pathname?.startsWith("/admin")) {
     return null;
   }
-
-  const handleSearch = (event: FormEvent) => {
-    event.preventDefault();
-    const q = search.trim();
-    router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
-  };
 
   const handleLogout = async () => {
     await logout();
@@ -103,22 +99,22 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Search + Cart + Auth */}
-        <div className="flex items-center gap-3 sm:gap-4">
-          <form
-            onSubmit={handleSearch}
-            className="hidden h-10 w-52 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm text-slate-600 transition focus-within:ring-2 focus-within:ring-green-200 md:flex xl:w-64"
+        {/* Search + Wishlist + Cart + Auth */}
+        <div className="flex items-center gap-2 sm:gap-3.5">
+          <SearchAutocomplete className="hidden w-52 md:block xl:w-64" />
+
+          <Link
+            href="/wishlist"
+            className="relative flex items-center justify-center rounded-full p-2 text-slate-600 transition hover:bg-rose-50 hover:text-rose-500"
+            aria-label={`Wishlist with ${wishlistCount} items`}
           >
-            <Search size={16} className="shrink-0 text-slate-400" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search products"
-              aria-label="Search products"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
-            />
-          </form>
+            <Heart size={19} />
+            {wishlistCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold text-white">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
 
           <Link
             href="/cart"
@@ -218,19 +214,10 @@ export default function Header() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-3 lg:hidden">
-          <form
-            onSubmit={handleSearch}
-            className="mb-3 flex h-10 items-center gap-2 rounded-full bg-slate-100 px-4 text-sm"
-          >
-            <Search size={16} className="text-slate-400" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search products"
-              className="w-full bg-transparent outline-none"
-            />
-          </form>
+          <SearchAutocomplete
+            className="mb-3 w-full"
+            onNavigate={() => setMobileOpen(false)}
+          />
           <div className="flex flex-col gap-1 text-sm font-medium text-slate-700">
             {navLinks.map((item) => {
               const href =

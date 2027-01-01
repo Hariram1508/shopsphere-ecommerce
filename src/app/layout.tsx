@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
 import { ToastProvider } from "@/context/ToastContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 
 export const metadata: Metadata = {
   title: "ShopSphere | Multi-Vendor Gadgets & Lifestyle Marketplace",
@@ -34,10 +35,12 @@ export default function RootLayout({
         <ToastProvider>
           <AuthProvider>
             <CartProvider>
-              <Banner />
-              <Header />
-              {children}
-              <Footer />
+              <WishlistProvider>
+                <Banner />
+                <Header />
+                {children}
+                <Footer />
+              </WishlistProvider>
             </CartProvider>
           </AuthProvider>
         </ToastProvider>

@@ -1,18 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { formatPrice, getDiscountPercent } from "@/lib/format";
 import RatingStars from "@/components/RatingStars";
 import type { Product } from "@/types";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const { has, toggle } = useWishlist();
   const { showToast } = useToast();
   const discount = getDiscountPercent(product.price, product.mrp);
   const available = product.inStock !== false && product.stock > 0;
+  const saved = has(product._id);
+
+  const handleToggleWishlist = (event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const added = toggle(product);
+    showToast(
+      added
+        ? `${product.name} saved to wishlist.`
+        : `${product.name} removed from wishlist.`,
+      added ? "success" : "info"
+    );
+  };
 
   const handleQuickAdd = (event: React.MouseEvent) => {
     event.preventDefault();
@@ -35,8 +50,18 @@ export default function ProductCard({ product }: { product: Product }) {
             -{discount}%
           </span>
         )}
+        <button
+          type="button"
+          onClick={handleToggleWishlist}
+          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-sm transition active:scale-95 ${
+            saved ? "text-rose-500" : "text-slate-400 hover:text-rose-500"
+          }`}
+        >
+          <Heart size={15} className={saved ? "fill-rose-500" : ""} />
+        </button>
         {!available && (
-          <span className="absolute right-3 top-3 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+          <span className="absolute bottom-3 left-3 rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-white">
             Sold out
           </span>
         )}

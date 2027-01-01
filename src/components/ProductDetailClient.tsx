@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   CreditCard,
   Globe,
+  Heart,
   Minus,
   Plus,
   ShoppingCart,
@@ -20,6 +21,7 @@ import RatingStars from "@/components/RatingStars";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { formatDate, formatPrice, getDiscountPercent } from "@/lib/format";
 import type { Product, ReviewItem } from "@/types";
 
@@ -35,7 +37,9 @@ export default function ProductDetailClient({
   const router = useRouter();
   const { user } = useAuth();
   const { addToCart } = useCart();
+  const { has, toggle } = useWishlist();
   const { showToast } = useToast();
+  const saved = has(product._id);
 
   const gallery =
     product.images && product.images.length > 0 ? product.images : [product.image];
@@ -243,6 +247,25 @@ export default function ProductDetailClient({
               className="btn-green flex-1 py-3"
             >
               Buy Now
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                const added = toggle(product);
+                showToast(
+                  added ? "Saved to wishlist." : "Removed from wishlist.",
+                  added ? "success" : "info"
+                );
+              }}
+              aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg border transition active:scale-95 ${
+                saved
+                  ? "border-rose-200 bg-rose-50 text-rose-500"
+                  : "border-slate-200 bg-white text-slate-500 hover:border-rose-200 hover:text-rose-500"
+              }`}
+            >
+              <Heart size={18} className={saved ? "fill-rose-500" : ""} />
             </button>
           </div>
 

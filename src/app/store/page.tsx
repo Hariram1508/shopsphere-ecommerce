@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
+  AlertTriangle,
   IndianRupee,
   Package,
   ShoppingBasket,
@@ -21,6 +22,13 @@ interface DashboardResponse {
   };
   analytics: AnalyticsPoint[];
   recentOrders: Order[];
+  lowStockProducts?: Array<{
+    _id: string;
+    name: string;
+    category: string;
+    stock: number;
+    image: string;
+  }>;
 }
 
 export default function StoreDashboardPage() {
@@ -109,6 +117,49 @@ export default function StoreDashboardPage() {
       </div>
 
       <AnalyticsChart data={data.analytics} title="Store Revenue (Last 7 Days)" />
+
+      {data.lowStockProducts && data.lowStockProducts.length > 0 && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-amber-900">
+              <AlertTriangle size={17} className="text-amber-600" />
+              Low-Stock Alerts ({data.lowStockProducts.length})
+            </h2>
+            <Link
+              href="/store/manage-products"
+              className="text-xs font-semibold text-amber-800 hover:underline"
+            >
+              Restock products →
+            </Link>
+          </div>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {data.lowStockProducts.map((item) => (
+              <div
+                key={item._id}
+                className="flex items-center gap-3 rounded-xl border border-amber-200/80 bg-white p-2.5"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-10 w-10 shrink-0 rounded-lg bg-surface object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-slate-800">
+                    {item.name}
+                  </p>
+                  <p
+                    className={`text-[11px] font-medium ${
+                      item.stock <= 0 ? "text-red-600" : "text-amber-700"
+                    }`}
+                  >
+                    {item.stock <= 0 ? "Out of stock" : `Only ${item.stock} left`}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex items-center justify-between">
