@@ -19,7 +19,7 @@ function normalizeProduct(raw: Record<string, unknown>): Product {
   const price = Number(raw.price ?? 0);
   const mrp = Number(raw.mrp ?? Math.round(price * 1.25));
   const stock = Number(raw.stock ?? 0);
-  const image = String(raw.image ?? "/images/prod-headphones.png");
+  const image = String(raw.image ?? "/images/prod-speaker.jpg");
   const images =
     Array.isArray(raw.images) && raw.images.length > 0
       ? raw.images.map(String)
@@ -40,7 +40,7 @@ function normalizeProduct(raw: Record<string, unknown>): Product {
     storeId: raw.storeId ? String(raw.storeId) : undefined,
     storeName: String(raw.storeName ?? "ShopSphere Official"),
     storeUsername: String(raw.storeUsername ?? "shopsphere-official"),
-    storeLogo: String(raw.storeLogo ?? "/images/prod-headphones.png"),
+    storeLogo: String(raw.storeLogo ?? "/images/prod-speaker.jpg"),
     ratingAvg: Number(raw.ratingAvg ?? 4.7),
     ratingCount: Number(raw.ratingCount ?? 0),
     soldCount: Number(raw.soldCount ?? 0),

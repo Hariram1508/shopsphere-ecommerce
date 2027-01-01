@@ -15,7 +15,7 @@ const StoreSchema = new Schema(
     email: { type: String, required: true, lowercase: true, trim: true },
     contact: { type: String, required: true, trim: true },
     address: { type: String, required: true, trim: true },
-    logo: { type: String, default: "/images/prod-headphones.png" },
+    logo: { type: String, default: "/images/prod-speaker.jpg" },
     status: {
       type: String,
       enum: ["pending", "approved", "rejected"],

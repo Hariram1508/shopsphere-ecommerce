@@ -16,7 +16,7 @@ const ProductSchema = new Schema(
     storeId: { type: Schema.Types.ObjectId, ref: "Store", index: true },
     storeName: { type: String, default: "ShopSphere Official" },
     storeUsername: { type: String, default: "shopsphere-official" },
-    storeLogo: { type: String, default: "/images/prod-headphones.png" },
+    storeLogo: { type: String, default: "/images/prod-speaker.jpg" },
     ratingAvg: { type: Number, default: 4.7, min: 0, max: 5 },
     ratingCount: { type: Number, default: 0, min: 0 },
     soldCount: { type: Number, default: 0, min: 0 },

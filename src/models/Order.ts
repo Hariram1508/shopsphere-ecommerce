@@ -5,7 +5,7 @@ const OrderItemSchema = new Schema(
     productId: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     name: { type: String, required: true },
     category: { type: String, default: "Accessories" },
-    image: { type: String, default: "/images/prod-headphones.png" },
+    image: { type: String, default: "/images/prod-speaker.jpg" },
     price: { type: Number, required: true, min: 0 },
     mrp: { type: Number, required: true, min: 0 },
     quantity: { type: Number, required: true, min: 1 },

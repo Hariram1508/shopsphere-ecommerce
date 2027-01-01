@@ -21,17 +21,15 @@ export const PRODUCT_CATEGORIES = [
 ] as const;
 
 export const IMAGE_PRESETS = [
-  { label: "Wireless Headphones", url: "/images/prod-headphones.png" },
-  { label: "Smart Speaker", url: "/images/prod-speaker.png" },
-  { label: "Mechanical Keyboard", url: "/images/prod-keyboard.png" },
-  { label: "Wireless Mouse", url: "/images/prod-mouse.png" },
-  { label: "Security Camera", url: "/images/prod-camera.png" },
-  { label: "LED Desk Lamp", url: "/images/prod-lamp.png" },
-  { label: "Running Sneakers", url: "/images/prod-sneakers.png" },
-  { label: "Everyday Backpack", url: "/images/prod-backpack.png" },
-  { label: "Ceramic Coffee Set", url: "/images/prod-coffee.png" },
-  { label: "Wireless Earbuds", url: "/images/promo-earbuds.png" },
-  { label: "Smart Watch", url: "/images/promo-watch.png" },
+  { label: "Audio Starter Bundle", url: "/images/hero-main.jpg" },
+  { label: "Smart Speaker", url: "/images/prod-speaker.jpg" },
+  { label: "Mechanical Keyboard (Minimal)", url: "/images/prod-keyboard.jpg" },
+  { label: "Mechanical Keyboard (Aluminum)", url: "/images/prod-keyboard-v2.jpg" },
+  { label: "Wireless Mouse", url: "/images/prod-mouse.jpg" },
+  { label: "LED Desk Lamp", url: "/images/prod-lamp.jpg" },
+  { label: "AeroBuds Pro Earbuds", url: "/images/hero-promo-top.jpg" },
+  { label: "AirLite ANC Earbuds", url: "/images/promo-earbuds.jpg" },
+  { label: "Pulse Smart Watch", url: "/images/hero-promo-bottom.jpg" },
 ] as const;
 
 export function formatPrice(amount: number): string {
