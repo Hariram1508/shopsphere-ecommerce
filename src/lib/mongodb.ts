@@ -28,7 +28,7 @@ export async function connectDB() {
       .connect(mongodbUri, {
         maxPoolSize: 5,
         minPoolSize: 0,
-        serverSelectionTimeoutMS: 4000,
+        serverSelectionTimeoutMS: 6000,
         socketTimeoutMS: 15000,
       })
       .catch((error) => {

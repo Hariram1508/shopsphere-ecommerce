@@ -75,8 +75,16 @@ export async function POST(request: Request) {
     return response;
   } catch (error) {
     console.error("Register error:", error);
+    const isDbUnreachable =
+      error instanceof Error &&
+      (error.name === "MongooseServerSelectionError" ||
+        /server selection|whitelist|ECONNREFUSED|ENOTFOUND/i.test(error.message));
     return NextResponse.json(
-      { error: "Unable to create account right now. Check database connection." },
+      {
+        error: isDbUnreachable
+          ? "Cannot reach MongoDB Atlas. Whitelist your current IP under Network Access in Atlas and confirm the cluster is active."
+          : "Unable to create account right now. Check database connection.",
+      },
       { status: 503 }
     );
   }
