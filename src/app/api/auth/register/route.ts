@@ -75,13 +75,17 @@ export async function POST(request: Request) {
     return response;
   } catch (error) {
     console.error("Register error:", error);
+    const errMsg = error instanceof Error ? error.message : "";
+    const isAuthError = /bad auth|authentication failed/i.test(errMsg);
     const isDbUnreachable =
       error instanceof Error &&
       (error.name === "MongooseServerSelectionError" ||
-        /server selection|whitelist|ECONNREFUSED|ENOTFOUND/i.test(error.message));
+        /server selection|whitelist|ECONNREFUSED|ENOTFOUND/i.test(errMsg));
     return NextResponse.json(
       {
-        error: isDbUnreachable
+        error: isAuthError
+          ? "MongoDB authentication failed. Check your username/password in MONGODB_URI (remove any < > angle brackets) and URL-encode special characters."
+          : isDbUnreachable
           ? "Cannot reach MongoDB Atlas. Whitelist your current IP under Network Access in Atlas and confirm the cluster is active."
           : "Unable to create account right now. Check database connection.",
       },
