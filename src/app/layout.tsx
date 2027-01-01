@@ -1,8 +1,42 @@
 import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
 import "./globals.css";
+import Banner from "@/components/Banner";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
-export const metadata: Metadata = { title: "ShopSphere | Everyday finds, made better", description: "A modern online shopping experience." };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><CartProvider><Header/>{children}<footer className="mt-20 border-t border-slate-100 bg-white"><div className="container-shell flex flex-col justify-between gap-3 py-8 text-sm text-slate-500 sm:flex-row"><span>© 2026 ShopSphere. Built with Next.js.</span><span>Thoughtful finds. Better everyday.</span></div></footer></CartProvider></body></html>;
+import { ToastProvider } from "@/context/ToastContext";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-outfit",
+});
+
+export const metadata: Metadata = {
+  title: "ShopSphere | Multi-Vendor Gadgets & Lifestyle Marketplace",
+  description:
+    "Discover curated tech gadgets, audio gear, workspace peripherals, and trusted independent sellers on ShopSphere.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={outfit.variable}>
+      <body className="font-sans antialiased">
+        <ToastProvider>
+          <AuthProvider>
+            <CartProvider>
+              <Banner />
+              <Header />
+              {children}
+              <Footer />
+            </CartProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </body>
+    </html>
+  );
 }
