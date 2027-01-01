@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
+import BrandLogo from "@/components/BrandLogo";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
@@ -51,14 +51,8 @@ function LoginForm() {
 
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-soft sm:p-9">
-      <div className="text-center">
-        <Link
-          href="/"
-          className="text-3xl font-semibold tracking-tight text-slate-700"
-        >
-          <span className="text-green-600">shop</span>sphere
-          <span className="text-green-600">.</span>
-        </Link>
+      <div className="flex flex-col items-center text-center">
+        <BrandLogo href="/" size="md" />
         <p className="mt-2 text-sm text-slate-500">
           {mode === "login"
             ? "Sign in to manage orders, reviews, and your store."

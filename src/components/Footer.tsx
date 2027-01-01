@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -15,13 +16,7 @@ export default function Footer() {
       <div className="container-shell">
         <div className="flex flex-col justify-between gap-10 py-14 md:flex-row">
           <div className="max-w-sm">
-            <Link
-              href="/"
-              className="text-4xl font-semibold tracking-tight text-slate-700"
-            >
-              <span className="text-green-600">shop</span>sphere
-              <span className="text-green-600">.</span>
-            </Link>
+            <BrandLogo href="/" size="lg" />
             <p className="mt-5 text-sm leading-6">
               Welcome to ShopSphere, your destination for modern tech gadgets,
               workspace peripherals, and trusted independent sellers — all in

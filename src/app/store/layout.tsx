@@ -10,6 +10,7 @@ import {
   SquarePen,
   Store,
 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV_ITEMS = [
@@ -76,10 +77,7 @@ export default function StoreLayout({
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-8">
         <div className="flex items-center gap-3">
-          <Link href="/" className="text-2xl font-semibold tracking-tight text-slate-700">
-            <span className="text-green-600">shop</span>sphere
-            <span className="text-green-600">.</span>
-          </Link>
+          <BrandLogo href="/" size="sm" />
           <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px] font-semibold text-green-700">
             Store
           </span>

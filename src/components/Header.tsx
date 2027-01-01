@@ -16,6 +16,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
@@ -73,16 +74,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="container-shell flex h-16 items-center justify-between gap-4">
-        {/* Brand wordmark matching GoCart aesthetic */}
-        <Link href="/" className="relative flex shrink-0 items-center text-3xl font-semibold tracking-tight text-slate-700 sm:text-4xl">
-          <span className="text-green-600">shop</span>sphere
-          <span className="text-green-600">.</span>
-          {user?.isPlusMember && (
-            <span className="ml-1.5 -mt-4 rounded-full bg-green-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
-              plus
-            </span>
-          )}
-        </Link>
+        {/* Brand icon & wordmark */}
+        <BrandLogo
+          href="/"
+          size="md"
+          badge={user?.isPlusMember ? "plus" : undefined}
+        />
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex">

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="ss-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ss-bg)"/>
+  <!-- Minimalist shopping bag handle -->
+  <path
+    d="M23 24V20C23 15.0294 27.0294 11 32 11C36.9706 11 41 15.0294 41 20V24"
+    stroke="#FFFFFF"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <!-- Rounded shopping bag body -->
+  <path
+    d="M16.5 23.5H47.5L45 47C44.7 49.8 42.3 52 39.5 52H24.5C21.7 52 19.3 49.8 19 47L16.5 23.5Z"
+    fill="#FFFFFF"
+  />
+  <!-- Sphere globe emblem inside bag -->
+  <circle cx="32" cy="37.5" r="8.5" stroke="#16A34A" stroke-width="2.6"/>
+  <ellipse cx="32" cy="37.5" rx="4" ry="8.5" stroke="#16A34A" stroke-width="2.2"/>
+  <path d="M24 37.5H40" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
