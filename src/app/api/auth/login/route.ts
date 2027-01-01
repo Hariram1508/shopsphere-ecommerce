@@ -1,0 +1,73 @@
+import { NextResponse } from "next/server";
+import { connectDB } from "@/lib/mongodb";
+import {
+  buildSessionCookieOptions,
+  createSessionToken,
+  verifyPassword,
+} from "@/lib/auth";
+import { isValidEmail } from "@/lib/validators";
+import User from "@/models/User";
+import Store from "@/models/Store";
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const email = String(body?.email ?? "").trim().toLowerCase();
+    const password = String(body?.password ?? "");
+
+    if (!isValidEmail(email) || !password) {
+      return NextResponse.json(
+        { error: "Please enter a valid email and password." },
+        { status: 400 }
+      );
+    }
+
+    await connectDB();
+    const user = await User.findOne({ email }).select("+passwordHash");
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      return NextResponse.json(
+        { error: "Invalid email or password." },
+        { status: 401 }
+      );
+    }
+
+    const store = await Store.findOne({ userId: user._id })
+      .select("name username status isActive logo")
+      .lean();
+
+    const token = createSessionToken({
+      userId: String(user._id),
+      email: user.email,
+      name: user.name,
+      role: user.role,
+    });
+
+    const response = NextResponse.json({
+      user: {
+        id: String(user._id),
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isPlusMember: Boolean(user.isPlusMember),
+        store: store
+          ? {
+              _id: String((store as { _id: unknown })._id),
+              name: (store as { name: string }).name,
+              username: (store as { username: string }).username,
+              status: (store as { status: string }).status,
+              isActive: Boolean((store as { isActive: boolean }).isActive),
+              logo: (store as { logo: string }).logo,
+            }
+          : null,
+      },
+    });
+    response.cookies.set({ ...buildSessionCookieOptions(), value: token });
+    return response;
+  } catch (error) {
+    console.error("Login error:", error);
+    return NextResponse.json(
+      { error: "Unable to sign in right now. Check database connection." },
+      { status: 503 }
+    );
+  }
+}
